@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T20:06:00Z",
+  "title": "Design System: Photo Cutter",
+  "extensions": {
+    "colorMeta": {
+      "shell-bg": {
+        "role": "neutral",
+        "displayName": "Warm Archival Paper",
+        "canonical": "#F4F3EF",
+        "tonalRamp": ["#1A1917", "#363531", "#57554F", "#7A7770", "#9E9B93", "#C2BFB6", "#DFDDD5", "#F4F3EF"]
+      },
+      "shell-surface": {
+        "role": "neutral",
+        "displayName": "Recessed Rag Paper",
+        "canonical": "#ECEAE3",
+        "tonalRamp": ["#1E1D1A", "#3B3934", "#5C5A53", "#7F7C74", "#A39F96", "#C6C3BA", "#DFDDD5", "#ECEAE3"]
+      },
+      "shell-hover": {
+        "role": "neutral",
+        "displayName": "Pressed Paper",
+        "canonical": "#E5E2D9",
+        "tonalRamp": ["#1E1D1A", "#3A3832", "#5A5750", "#7D7A71", "#A09C92", "#C2BEB4", "#D8D4CA", "#E5E2D9"]
+      },
+      "shell-border": {
+        "role": "neutral",
+        "displayName": "Archival Hairline",
+        "canonical": "#D8D5CD",
+        "tonalRamp": ["#1F1E1B", "#393733", "#58554F", "#7A776F", "#9D9990", "#BDBAB1", "#D8D5CD", "#EEEDE8"]
+      },
+      "shell-ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#1A1917",
+        "tonalRamp": ["#1A1917", "#33312E", "#4E4B47", "#6B6863", "#8B8882", "#ADAAA3", "#D2CFC9", "#F2F1EC"]
+      },
+      "shell-ink-2": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "#504D47",
+        "tonalRamp": ["#1F1E1B", "#373530", "#504D47", "#6D6A63", "#8C8982", "#AEA9A1", "#D0CCC4", "#ECEAE3"]
+      },
+      "shell-muted": {
+        "role": "neutral",
+        "displayName": "Muted Graphite",
+        "canonical": "#5C5952",
+        "tonalRamp": ["#21201D", "#3D3B36", "#5C5952", "#78756E", "#96928B", "#B5B2AA", "#D5D2CB", "#EEEDE8"]
+      },
+      "mat-bg": {
+        "role": "neutral",
+        "displayName": "ANSI-18% Proof Mat (Neutro)",
+        "canonical": "#303030",
+        "tonalRamp": ["#121212", "#222222", "#303030", "#494949", "#696969", "#8E8E8E", "#B8B8B8", "#E5E5E5"]
+      },
+      "mat-surface": {
+        "role": "neutral",
+        "displayName": "Recessed Mat Surface",
+        "canonical": "#262626",
+        "tonalRamp": ["#121212", "#1E1E1E", "#262626", "#3E3E3E", "#5C5C5C", "#808080", "#AAAAAA", "#DCDCDC"]
+      },
+      "mat-cell-selected": {
+        "role": "neutral",
+        "displayName": "Selected Mat Cell",
+        "canonical": "#383838",
+        "tonalRamp": ["#161616", "#272727", "#383838", "#505050", "#707070", "#949494", "#BDBDBD", "#E8E8E8"]
+      },
+      "mat-grid-line": {
+        "role": "neutral",
+        "displayName": "Mat Grid Hairline",
+        "canonical": "#444444",
+        "tonalRamp": ["#181818", "#2B2B2B", "#444444", "#5F5F5F", "#7E7E7E", "#A1A1A1", "#C6C6C6", "#EAEAEA"]
+      },
+      "mat-ink": {
+        "role": "neutral",
+        "displayName": "Paper Ink on Mat",
+        "canonical": "#F4F3EF",
+        "tonalRamp": ["#1A1917", "#363531", "#57554F", "#7A7770", "#9E9B93", "#C2BFB6", "#DFDDD5", "#F4F3EF"]
+      },
+      "mat-ink-2": {
+        "role": "neutral",
+        "displayName": "Warm Chalk Ink",
+        "canonical": "#C7C4BC",
+        "tonalRamp": ["#21201D", "#3D3B37", "#5C5A54", "#7C7972", "#9E9B93", "#C7C4BC", "#DFDDD7", "#F2F1EC"]
+      },
+      "mat-muted": {
+        "role": "neutral",
+        "displayName": "Silvered Mat Muted",
+        "canonical": "#B8B5AD",
+        "tonalRamp": ["#201F1C", "#3B3935", "#58554F", "#77746D", "#97948C", "#B8B5AD", "#D7D4CD", "#EFEEE9"]
+      },
+      "print-backing": {
+        "role": "neutral",
+        "displayName": "Proof Print Backing",
+        "canonical": "#222222",
+        "tonalRamp": ["#0A0A0A", "#171717", "#222222", "#3A3A3A", "#585858", "#7C7C7C", "#A6A6A6", "#D9D9D9"]
+      },
+      "mat-light-bg": {
+        "role": "neutral",
+        "displayName": "Daylight Proof Mat (Claro)",
+        "canonical": "#E8E5DD",
+        "tonalRamp": ["#21201C", "#3D3B35", "#5E5B53", "#817D73", "#A4A096", "#C6C2B8", "#DBD7CE", "#E8E5DD"]
+      },
+      "mat-light-surface": {
+        "role": "neutral",
+        "displayName": "Daylight Cell Surface",
+        "canonical": "#F4F3EF",
+        "tonalRamp": ["#1A1917", "#363531", "#57554F", "#7A7770", "#9E9B93", "#C2BFB6", "#DFDDD5", "#F4F3EF"]
+      },
+      "mat-light-grid-line": {
+        "role": "neutral",
+        "displayName": "Daylight Grid Hairline",
+        "canonical": "#CFCBC1",
+        "tonalRamp": ["#201F1C", "#3C3A35", "#5B5852", "#7C7971", "#9F9B92", "#BEBAAF", "#CFCBC1", "#EAE8E1"]
+      },
+      "mat-light-print-backing": {
+        "role": "neutral",
+        "displayName": "Daylight Print Frame Backing",
+        "canonical": "#2C2C2C",
+        "tonalRamp": ["#101010", "#1E1E1E", "#2C2C2C", "#444444", "#646464", "#898989", "#B3B3B3", "#E0E0E0"]
+      },
+      "shell-dark-bg": {
+        "role": "neutral",
+        "displayName": "Darkroom Shell (Escuro)",
+        "canonical": "#1C1C1B",
+        "tonalRamp": ["#121211", "#1C1C1B", "#2D2D2B", "#454542", "#646460", "#898984", "#B3B3AD", "#E3E3DD"]
+      },
+      "shell-dark-surface": {
+        "role": "neutral",
+        "displayName": "Darkroom Recessed Surface",
+        "canonical": "#252523",
+        "tonalRamp": ["#141413", "#252523", "#363633", "#4F4F4B", "#6E6E69", "#92928C", "#B9B9B2", "#E4E4DD"]
+      },
+      "shell-dark-border": {
+        "role": "neutral",
+        "displayName": "Darkroom Hairline",
+        "canonical": "#30302E",
+        "tonalRamp": ["#161615", "#242422", "#30302E", "#4A4A46", "#696964", "#8E8E88", "#B6B6AF", "#E2E2DC"]
+      },
+      "mat-dark-bg": {
+        "role": "neutral",
+        "displayName": "Darkroom Proof Mat (Escuro)",
+        "canonical": "#121212",
+        "tonalRamp": ["#0A0A0A", "#121212", "#242424", "#3D3D3D", "#5B5B5B", "#808080", "#ABABAB", "#DCDCDC"]
+      },
+      "mat-dark-print-backing": {
+        "role": "neutral",
+        "displayName": "Darkroom Deep Backing",
+        "canonical": "#0A0A0A",
+        "tonalRamp": ["#050505", "#0A0A0A", "#1C1C1C", "#333333", "#525252", "#787878", "#A3A3A3", "#D6D6D6"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Cobalt Calibration",
+        "canonical": "#2563EB",
+        "tonalRamp": ["#102359", "#17378E", "#1D4ED8", "#2563EB", "#4B83F2", "#7AA6F7", "#AFCBFA", "#E4EEFD"]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Deep Cobalt Hover",
+        "canonical": "#1D4ED8",
+        "tonalRamp": ["#0F2154", "#153282", "#1D4ED8", "#2D64E4", "#5586EE", "#82A8F4", "#B4CCF9", "#E6EFFD"]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Pure Cobalt Ink",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#1B1D24", "#353947", "#555B6E", "#777F96", "#9DA5BD", "#C2C8DA", "#E1E5F0", "#FFFFFF"]
+      },
+      "accent-on-mat": {
+        "role": "primary",
+        "displayName": "Mat Cobalt Selection",
+        "canonical": "#60A5FA",
+        "tonalRamp": ["#122A4C", "#1B4177", "#265AA6", "#3E7CD6", "#60A5FA", "#8BBDFB", "#B9D8FD", "#E7F2FE"]
+      },
+      "approve-bg": {
+        "role": "secondary",
+        "displayName": "Archival Approval Green",
+        "canonical": "#1E6B43",
+        "tonalRamp": ["#0E3320", "#175434", "#1E6B43", "#2A8957", "#48A674", "#76C298", "#ACDEC1", "#E3F5EA"]
+      },
+      "approve-hover": {
+        "role": "secondary",
+        "displayName": "Deep Approval Green",
+        "canonical": "#175434",
+        "tonalRamp": ["#0B2919", "#134229", "#175434", "#247249", "#429267", "#6FB38D", "#A5D4B9", "#DFF2E7"]
+      },
+      "status-ok": {
+        "role": "secondary",
+        "displayName": "Approved Mint Readout",
+        "canonical": "#9FD3A8",
+        "tonalRamp": ["#16331C", "#24542E", "#357843", "#4F9A5F", "#73B781", "#9FD3A8", "#C4E6CA", "#EAF7EC"]
+      },
+      "status-pending": {
+        "role": "secondary",
+        "displayName": "Pending Amber Readout",
+        "canonical": "#F2C97D",
+        "tonalRamp": ["#452D09", "#6B4711", "#94651D", "#BD862E", "#DCA84F", "#F2C97D", "#F8DFB0", "#FDF4E3"]
+      },
+      "status-queued": {
+        "role": "neutral",
+        "displayName": "Queued Neutral Readout",
+        "canonical": "#B8B5AD",
+        "tonalRamp": ["#201F1C", "#3B3935", "#58554F", "#77746D", "#97948C", "#B8B5AD", "#D7D4CD", "#EFEEE9"]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Mat Terracotta Danger",
+        "canonical": "#F28B76",
+        "tonalRamp": ["#4A1810", "#73281C", "#9E3A2A", "#C84F3B", "#E26C57", "#F28B76", "#F8B7AA", "#FDE5E0"]
+      },
+      "danger-bg": {
+        "role": "secondary",
+        "displayName": "Danger Mat Wash",
+        "canonical": "#261B18",
+        "tonalRamp": ["#17100E", "#261B18", "#3D2B26", "#583E37", "#79584F", "#9E7A70", "#C7A79E", "#EFE2DE"]
+      },
+      "danger-border": {
+        "role": "secondary",
+        "displayName": "Danger Mat Hairline",
+        "canonical": "#69362C",
+        "tonalRamp": ["#2B1612", "#47241D", "#69362C", "#8C4C40", "#AF6B5E", "#CE8E82", "#E5B7AE", "#F7E3DF"]
+      },
+      "danger-shell": {
+        "role": "secondary",
+        "displayName": "Terracotta Destructive",
+        "canonical": "#B83B24",
+        "tonalRamp": ["#47160D", "#6F2315", "#96301D", "#B83B24", "#D35A43", "#E68370", "#F3B3A7", "#FCE4DF"]
+      },
+      "warn-bg": {
+        "role": "secondary",
+        "displayName": "Warning Mat Wash",
+        "canonical": "#2B2418",
+        "tonalRamp": ["#1A150E", "#2B2418", "#423725", "#5E4F36", "#7F6C4C", "#A48E6A", "#CBB898", "#EFE6D8"]
+      },
+      "warn-border": {
+        "role": "secondary",
+        "displayName": "Warning Mat Hairline",
+        "canonical": "#6B532B",
+        "tonalRamp": ["#2B2111", "#47371C", "#6B532B", "#8F703D", "#B29058", "#CFAF7B", "#E6D0AC", "#F7EFE1"]
+      },
+      "warn-ink": {
+        "role": "secondary",
+        "displayName": "Warning Amber Ink",
+        "canonical": "#F2C97D",
+        "tonalRamp": ["#452D09", "#6B4711", "#94651D", "#BD862E", "#DCA84F", "#F2C97D", "#F8DFB0", "#FDF4E3"]
+      },
+      "slider-track-color": {
+        "role": "neutral",
+        "displayName": "Slider Unfilled Track",
+        "canonical": "#C7C3B8",
+        "tonalRamp": ["#21201C", "#3C3A34", "#5B5850", "#7C786E", "#9F9B90", "#C7C3B8", "#DFDCD4", "#F2F0EC"]
+      },
+      "slider-fill-color": {
+        "role": "neutral",
+        "displayName": "Slider Active Fill",
+        "canonical": "#1A1917",
+        "tonalRamp": ["#1A1917", "#33312E", "#4E4B47", "#6B6863", "#8B8882", "#ADAAA3", "#D2CFC9", "#F2F1EC"]
+      },
+      "slider-thumb-color": {
+        "role": "neutral",
+        "displayName": "Slider Square Thumb",
+        "canonical": "#1A1917",
+        "tonalRamp": ["#1A1917", "#33312E", "#4E4B47", "#6B6863", "#8B8882", "#ADAAA3", "#D2CFC9", "#F2F1EC"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Empty-state workbench heading (.empty-inner h1)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Modal dialog headings (.modal-header h2)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Root document typography, brand mark, popover headings, and descriptions."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Topbar/dock buttons, segmented switches, modal fields, and cell titles."
+      },
+      "label": {
+        "displayName": "Label (Mono)",
+        "purpose": "Tabular numeric dimensions, scan counts, angles, kbd badges, and status tags."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "progress-ease",
+        "value": "width 180ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Continuous 2px pipeline/approval progress bar (.progress-line-fill)."
+      },
+      {
+        "name": "cell-actions-reveal",
+        "value": "opacity 120ms ease-out",
+        "purpose": "Progressive reveal of inline crop actions on hover, focus-within, or selection."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration: 0.01ms !important; animation-duration: 0.01ms !important;",
+        "purpose": "Global @media (prefers-reduced-motion: reduce) override."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-topbar",
+        "value": "960px"
+      },
+      {
+        "name": "narrow-viewport",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Cobalt Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary cobalt CTA used for Exportar, model fetch, and primary modal confirmation.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Exportar <span class=\"ds-mono\">12</span></button>",
+      "css": ".ds-btn-primary { appearance: none; border: 1px solid var(--accent, #2563EB); background: var(--accent, #2563EB); color: var(--accent-ink, #FFFFFF); height: 28px; padding: 0 12px; font-family: var(--font-ui); font-size: 12px; font-weight: 500; border-radius: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .ds-btn-primary .ds-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; } .ds-btn-primary:hover { background: var(--accent-hover, #1D4ED8); border-color: var(--accent-hover, #1D4ED8); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #2563EB); outline-offset: 2px; }"
+    },
+    {
+      "name": "Archival Approval Button",
+      "kind": "button",
+      "refersTo": "button-approve",
+      "description": "Dedicated green approval CTA in the focused scan editor topbar.",
+      "html": "<button type=\"button\" class=\"ds-btn-approve\">Aprovar &amp; Próxima ↵</button>",
+      "css": ".ds-btn-approve { appearance: none; border: 1px solid var(--approve-bg, #1E6B43); background: var(--approve-bg, #1E6B43); color: var(--accent-ink, #FFFFFF); height: 28px; padding: 0 12px; font-family: var(--font-ui); font-size: 12px; font-weight: 500; border-radius: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .ds-btn-approve:hover { background: var(--approve-hover, #175434); border-color: var(--approve-hover, #175434); } .ds-btn-approve:focus-visible { outline: 2px solid var(--accent, #2563EB); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Hairline Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Standard 1px hairline shell button used across the topbar, editor dock, and modals.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">← Mesa de contato</button>",
+      "css": ".ds-btn-secondary { appearance: none; background: var(--shell-bg, #F4F3EF); border: 1px solid var(--shell-border, #D8D5CD); color: var(--shell-ink, #1A1917); height: 28px; padding: 0 10px; font-family: var(--font-ui); font-size: 12px; border-radius: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .ds-btn-secondary:hover { background: var(--shell-hover, #E5E2D9); border-color: var(--shell-border, #D8D5CD); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent, #2563EB); outline-offset: 2px; }"
+    },
+    {
+      "name": "Isolated Destructive Dock Button",
+      "kind": "button",
+      "refersTo": "button-danger-dock",
+      "description": "Terracotta destructive action separated by a 12px margin at the end of the selection dock.",
+      "html": "<button type=\"button\" class=\"ds-btn-danger\">Excluir</button>",
+      "css": ".ds-btn-danger { appearance: none; background: transparent; border: 1px solid var(--danger-shell, #B83B24); color: var(--danger-shell, #B83B24); height: 28px; padding: 0 9px; margin-left: 12px; font-family: var(--font-ui); font-size: 12px; font-weight: 500; border-radius: 0; cursor: pointer; display: inline-flex; align-items: center; } .ds-btn-danger:hover { background: var(--danger-shell, #B83B24); color: var(--accent-ink, #FFFFFF); } .ds-btn-danger:focus-visible { outline: 2px solid var(--accent, #2563EB); outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Batch Filter",
+      "kind": "nav",
+      "refersTo": "segmented-tab",
+      "description": "Joined 1px hairline filter tabs with 2px cobalt bottom indicator on the active tab.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\"><button type=\"button\" class=\"ds-seg-btn active\" role=\"tab\" aria-selected=\"true\">Todos <span class=\"ds-seg-count\">75</span></button><button type=\"button\" class=\"ds-seg-btn\" role=\"tab\" aria-selected=\"false\">Pendentes <span class=\"ds-seg-count\">18</span></button><button type=\"button\" class=\"ds-seg-btn\" role=\"tab\" aria-selected=\"false\">Aprovadas <span class=\"ds-seg-count\">57</span></button></div>",
+      "css": ".ds-seg { display: inline-flex; align-items: center; } .ds-seg-btn { appearance: none; border: 1px solid var(--shell-border, #D8D5CD); background: var(--shell-surface, #ECEAE3); height: 28px; padding: 4px 10px; font-family: var(--font-ui); font-size: 12px; line-height: 1.3; color: var(--shell-muted, #5C5952); border-radius: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .ds-seg-btn + .ds-seg-btn { border-left: 0; } .ds-seg-btn:hover { color: var(--shell-ink, #1A1917); background: var(--shell-hover, #E5E2D9); } .ds-seg-btn.active { background: var(--shell-bg, #F4F3EF); color: var(--shell-ink, #1A1917); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent, #2563EB); } .ds-seg-count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--shell-muted, #5C5952); } .ds-seg-btn.active .ds-seg-count { color: var(--shell-ink-2, #504D47); } .ds-seg-btn:focus-visible { outline: 2px solid var(--accent, #2563EB); outline-offset: 2px; }"
+    },
+    {
+      "name": "3-Tone Ambient Mat Switcher",
+      "kind": "nav",
+      "refersTo": "segmented-tab",
+      "description": "Switches proof mat surfaces between Claro, Neutro, and Escuro.",
+      "html": "<div class=\"ds-mat-switch\" role=\"group\"><button type=\"button\" class=\"ds-tone-btn\">Claro</button><button type=\"button\" class=\"ds-tone-btn on\">Neutro</button><button type=\"button\" class=\"ds-tone-btn\">Escuro</button></div>",
+      "css": ".ds-mat-switch { display: inline-flex; align-items: center; } .ds-tone-btn { appearance: none; border: 1px solid var(--shell-border, #D8D5CD); background: var(--shell-surface, #ECEAE3); height: 28px; padding: 4px 10px; font-family: var(--font-ui); font-size: 12px; line-height: 1.3; color: var(--shell-muted, #5C5952); border-radius: 0; cursor: pointer; display: inline-flex; align-items: center; white-space: nowrap; } .ds-tone-btn + .ds-tone-btn { border-left: 0; } .ds-tone-btn:hover { color: var(--shell-ink, #1A1917); background: var(--shell-hover, #E5E2D9); } .ds-tone-btn.on { background: var(--shell-ink, #1A1917); border-color: var(--shell-ink, #1A1917); color: var(--shell-bg, #F4F3EF); font-weight: 600; } .ds-tone-btn:focus-visible { outline: 2px solid var(--accent, #2563EB); outline-offset: 2px; }"
+    },
+    {
+      "name": "Contact Sheet Crop Cell",
+      "kind": "card",
+      "refersTo": "sheet-cell",
+      "description": "Signature proof cell displaying a cropped print on calibrated backing with progressive hover/selected actions.",
+      "html": "<article class=\"ds-sheet-cell selected\" tabindex=\"0\"><div class=\"ds-cell-stage\"><div class=\"ds-cell-print\"><div class=\"ds-crop-placeholder\">1800×1200</div></div><div class=\"ds-cell-actions\"><button type=\"button\" class=\"ds-cell-act ds-cell-act-primary\">Ajustar corte</button><button type=\"button\" class=\"ds-cell-act\">↺</button><button type=\"button\" class=\"ds-cell-act\">↻</button><button type=\"button\" class=\"ds-cell-act\">Aprovar</button><button type=\"button\" class=\"ds-cell-act ds-cell-act-danger\">Excluir</button></div></div><div class=\"ds-cell-foot\"><div class=\"ds-cell-meta\"><span>scan_01.jpg · #1</span><span class=\"ds-cell-dim\">1800×1200 · +0.4°</span></div><span class=\"ds-cell-status\">Pendente</span></div></article>",
+      "css": ".ds-sheet-cell { background: var(--mat-bg, #303030); color: var(--mat-ink, #F4F3EF); padding: 14px 16px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 240px; cursor: pointer; font-family: var(--font-ui); } .ds-sheet-cell:hover { background: var(--mat-surface, #262626); } .ds-sheet-cell.selected { background: var(--mat-cell-selected, #383838); } .ds-sheet-cell:focus-visible { outline: 2px solid var(--accent, #2563EB); outline-offset: 2px; } .ds-cell-stage { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; } .ds-cell-print { background: var(--print-backing, #222222); padding: var(--print-pad, 0px); display: flex; align-items: center; justify-content: center; } .ds-sheet-cell.selected .ds-cell-print { outline: 2px solid var(--accent-on-mat, #60A5FA); outline-offset: 0; } .ds-crop-placeholder { width: 160px; height: 112px; background: #7D786F; color: #F4F3EF; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 11.5px; } .ds-cell-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; opacity: 0; transition: opacity 120ms ease-out; } .ds-sheet-cell.selected .ds-cell-actions, .ds-sheet-cell:hover .ds-cell-actions, .ds-sheet-cell:focus-within .ds-cell-actions { opacity: 1; } .ds-cell-act { appearance: none; background: var(--mat-surface, #262626); border: 1px solid var(--mat-grid-line, #444444); color: var(--mat-ink, #F4F3EF); padding: 4px 8px; font-size: 11.5px; line-height: 1.3; border-radius: 0; cursor: pointer; } .ds-cell-act:hover { border-color: var(--mat-ink-2, #C7C4BC); } .ds-cell-act-primary { background: var(--accent, #2563EB); border-color: var(--accent, #2563EB); color: var(--accent-ink, #FFFFFF); } .ds-cell-act-danger { margin-left: 8px; background: var(--danger-bg, #261B18); border-color: var(--danger-border, #69362C); color: var(--danger, #F28B76); font-weight: 600; } .ds-cell-foot { height: 26px; display: flex; align-items: center; justify-content: space-between; gap: 10px; } .ds-cell-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; } .ds-cell-dim { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--mat-muted, #B8B5AD); } .ds-cell-status { font-size: 11.5px; color: var(--status-pending, #F2C97D); }"
+    },
+    {
+      "name": "Modal Field Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Rectilinear 30px text/path/date input used inside Folder and Export dialogs.",
+      "html": "<input type=\"text\" class=\"ds-modal-input\" placeholder=\"/caminho/para/scans\" value=\"1994-Natal\" />",
+      "css": ".ds-modal-input { height: 30px; padding: 0 10px; background: var(--shell-surface, #ECEAE3); border: 1px solid var(--shell-border, #D8D5CD); color: var(--shell-ink, #1A1917); font-family: var(--font-ui); font-size: 12px; border-radius: 0; caret-color: var(--accent, #2563EB); } .ds-modal-input::placeholder { color: var(--shell-muted, #5C5952); } .ds-modal-input:focus-visible { outline: 2px solid var(--accent, #2563EB); outline-offset: 2px; }"
+    },
+    {
+      "name": "Swiss Native Range Slider",
+      "kind": "custom",
+      "refersTo": "input-field",
+      "description": "Sharp 0px native range slider used for live contact sheet scale, border inset, and before/after wipe comparison.",
+      "html": "<input class=\"ds-swiss-range\" type=\"range\" min=\"180\" max=\"480\" step=\"10\" value=\"300\" aria-label=\"Escala da mesa de prova\" />",
+      "css": ".ds-swiss-range { --slider-track-size: 3px; --slider-thumb-size: 13px; appearance: none; inline-size: 180px; block-size: 26px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; } .ds-swiss-range::-webkit-slider-runnable-track { block-size: var(--slider-track-size); border: 0; border-radius: 0; background: linear-gradient(to right, var(--slider-fill-color, #1A1917) 40%, var(--slider-track-color, #C7C3B8) 40%); } .ds-swiss-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; inline-size: var(--slider-thumb-size); block-size: var(--slider-thumb-size); margin-top: -5px; border: 0; border-radius: 0; background: var(--slider-thumb-color, #1A1917); } .ds-swiss-range::-moz-range-track { block-size: var(--slider-track-size); border: 0; border-radius: 0; background: var(--slider-track-color, #C7C3B8); } .ds-swiss-range::-moz-range-progress { block-size: var(--slider-track-size); border-radius: 0; background: var(--slider-fill-color, #1A1917); } .ds-swiss-range::-moz-range-thumb { inline-size: var(--slider-thumb-size); block-size: var(--slider-thumb-size); border: 0; border-radius: 0; background: var(--slider-thumb-color, #1A1917); } .ds-swiss-range:focus-visible { outline: 2px solid var(--accent, #2563EB); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Prova de Bancada Suíça",
+    "overview": "Photo Cutter is a 100% offline desktop archival workbench for reviewing and correcting multi-photo flatbed scans and multi-page PDFs. The visual system treats the browser viewport as a calibrated proof bench: warm archival rag paper (#F4F3EF) holds the chrome shell, while the full-bleed working stage switches smoothly across three calibrated photographic mats (Claro, Neutro, and Escuro) so 1px white scanner slivers and subtle color casts are unmistakable in any ambient light.\n\nAll decoration is stripped away to keep the scanned photograph as the sole hero. Surfaces sit flush against 1px structural hairlines with zero drop shadows, zero border-radius (0px), and zero pill badges. Controls appear at compact precision scale (26px–30px heights, 44px topbar and bottom dock) and reveal crop-level actions progressively on hover, focus, or selection.",
+    "keyCharacteristics": [
+      "Calibrated dual-zone architecture: Warm paper shell (--shell-bg) separated by a 1px hairline from the photographic proof mat (--mat-bg).",
+      "Three ambient mat tones (data-tone): Claro (light), Neutro (neutral, ANSI-18% grey default), and Escuro (dark) switchable in one click without changing functional semantics.",
+      "Rectilinear 0px Swiss grid: Zero border-radius, zero ambient shadows, and 1px hairline grid gutters (gap: 1px over --mat-grid-line).",
+      "Single-accent discipline: Cobalt (#2563EB / #60A5FA) reserved exclusively for active selection, primary action, and keyboard focus; archival green (#1E6B43) reserved for scan approval; terracotta (#B83B24 / #F28B76) isolated for destructive crop deletion.",
+      "100% offline typography: Local system stacks (IBM Plex Sans / Helvetica Neue + IBM Plex Mono with tabular-nums) with zero external font or CDN requests."
+    ],
+    "rules": [
+      {
+        "name": "The White-Sliver Backing Rule",
+        "body": "Every cropped print frame (.cell-print) sits on --print-backing, and in Claro mode (data-tone=\"light\") enforces --print-pad: 6px of #2C2C2C backing so 1px white scanner border slivers remain immediately visible against a light workbench.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rationed Cobalt Rule",
+        "body": "--accent (#2563EB) is strictly confined to primary actions, active selection outlines, progress fills, and keyboard focus rings—never decorative fills or background washes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Every numerical readout that updates live or aligns in grids (.mono on counts, dimensions W×H, tilt angles ±0.1°, zoom %, EXIF date inputs, and <kbd> hints) must use --font-mono with font-variant-numeric: tabular-nums.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Shadow Rule",
+        "body": "Never add box-shadow elevation to cards, buttons, popovers, or dialogs (only the 2px inset bottom bar on .seg-btn.active is permitted as a border-equivalent tab indicator). Convey layering exclusively via tonal surface shifts and 1px hairline borders.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every corner at 0px (border-radius: 0) across buttons, inputs, dialogs, warning chips, and slider thumbs.",
+      "Do preserve the 6px #2C2C2C print backing (--print-pad: 6px; --print-backing: #2C2C2C) around crops in Claro mode so white scanner slivers remain inspectable.",
+      "Do use --font-mono with font-variant-numeric: tabular-nums (.mono) on all counts, dimensions, angles, zoom levels, and keyboard shortcut badges.",
+      "Do respect @media (prefers-reduced-motion: reduce) (0.01ms transitions/animations) and native HTML primitives (<dialog closedby=\"any\">, [popover=\"auto\"], accent-color).",
+      "Do keep UI copy in plain, functional Portuguese (pt-BR) without marketing fluff."
+    ],
+    "donts": [
+      "Don't add box-shadow drop shadows, gradients, glassmorphism, or pill badges (border-radius: 9999px) anywhere in the shell or mat.",
+      "Don't load external Google Fonts, icon packs, or CDN scripts—everything must run 100% offline.",
+      "Don't place --accent (#2563EB) on secondary toolbars, metadata tags, or multiple competing buttons in the same visual group.",
+      "Don't crowd the contact sheet or focused scan editor with persistent multi-column toolbars or permanently visible per-card action strips—keep .cell-actions progressively disclosed on hover, focus, or selection."
+    ]
+  }
+}

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photo Cutter — Prova de Bancada</title>
+  <link rel="stylesheet" href="/static/styles.css?v=15" />
+  <script src="/static/vendor/fabric.min.js"></script>
+  <script defer src="/static/app.js?v=15"></script>
+</head>
+<body data-tone="neutral" data-view="empty">
+  <div id="app-shell" class="shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span>Photo Cutter</span>
+        </div>
+
+        <span class="tb-sep" aria-hidden="true"></span>
+
+        <button id="btn-folder" type="button" class="tb-folder" title="Abrir ou trocar pasta de scans">
+          <span id="folder-label">Abrir pasta</span>
+          <span id="folder-count" class="mono hidden"></span>
+        </button>
+
+        <div id="sheet-controls" class="sheet-controls">
+          <span class="tb-sep" aria-hidden="true"></span>
+          <div id="filter-tabs" class="seg" role="tablist" aria-label="Filtrar lote">
+            <button type="button" class="seg-btn active" data-filter="all" role="tab" aria-selected="true">
+              Todos <span class="seg-count mono">0</span>
+            </button>
+            <button type="button" class="seg-btn" data-filter="pending" role="tab" aria-selected="false">
+              Pendentes <span class="seg-count mono">0</span>
+            </button>
+            <button type="button" class="seg-btn" data-filter="approved" role="tab" aria-selected="false">
+              Aprovadas <span class="seg-count mono">0</span>
+            </button>
+          </div>
+          <button id="btn-queue-action" type="button" class="tb-btn hidden">Processar fila</button>
+        </div>
+
+        <div id="editor-controls" class="editor-controls">
+          <span class="tb-sep" aria-hidden="true"></span>
+          <button id="btn-back-sheet" type="button" class="tb-btn">← Mesa de contato</button>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <div class="scan-stepper">
+            <button id="btn-prev-scan" type="button" class="tb-icon-btn" title="Scan anterior (←)" aria-label="Scan anterior">‹</button>
+            <span id="editor-scan-name" class="editor-scan-name">—</span>
+            <button id="btn-next-scan" type="button" class="tb-icon-btn" title="Próximo scan (→)" aria-label="Próximo scan">›</button>
+          </div>
+          <span id="editor-scan-status" class="editor-scan-status"></span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <label id="scale-wrap" class="scale-ctl" for="scale-slider">
+          <span>Escala</span>
+          <input id="scale-slider" class="swiss-range" type="range" min="180" max="480" step="10" value="300" aria-label="Escala da mesa de prova" />
+        </label>
+
+        <div id="tone-switcher" class="mat-switch" role="group" aria-label="Tom do fundo">
+          <button type="button" class="tone-btn" data-tone="light">Claro</button>
+          <button type="button" class="tone-btn on" data-tone="neutral">Neutro</button>
+          <button type="button" class="tone-btn" data-tone="dark">Escuro</button>
+        </div>
+
+        <button id="btn-shortcuts" type="button" class="tb-icon-btn" popovertarget="shortcuts-popover" title="Atalhos de teclado" aria-label="Atalhos de teclado">?</button>
+
+        <button id="btn-approve-scan" type="button" class="btn-approve-top hidden" title="Aprovar scan atual e avançar (Enter)">Aprovar &amp; Próxima ↵</button>
+
+        <button id="btn-export" type="button" class="btn-export">
+          <span>Exportar</span> <span id="export-count" class="mono">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="batch-progress-bar" class="progress-line" role="progressbar" aria-label="Progresso de aprovação do lote" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+      <div id="batch-progress-fill" class="progress-line-fill"></div>
+    </div>
+
+    <div id="model-banner" class="model-banner hidden" role="status" aria-live="polite">
+      <span id="model-banner-text">Modelos de IA (~148 MB) ainda não baixados. Baixe com um clique para ativar detecção automática.</span>
+      <div class="model-banner-actions">
+        <button id="btn-fetch-models" type="button" class="btn-primary-sm">Baixar modelos IA</button>
+        <button id="btn-dismiss-model-banner" type="button" class="btn-flat-sm">Dispensar</button>
+      </div>
+    </div>
+
+    <main id="view-empty" class="view-empty">
+      <div class="empty-inner">
+        <h1>Mesa de prova para digitalizações</h1>
+        <p class="empty-desc">Abra uma pasta com folhas escaneadas (JPG, PNG, TIFF, WebP ou PDF multipágina) em fundo claro ou escuro. Os recortes aparecem juntos na mesa de contato para revisão rápida.</p>
+        <div class="empty-actions">
+          <button id="btn-empty-open-folder" type="button" class="btn-primary-lg">Escolher pasta</button>
+          <span id="empty-recent-hint" class="empty-hint mono">100% offline · DPI, ICC e EXIF preservados</span>
+        </div>
+        <div id="recent-folders" class="recent-folders hidden" aria-label="Pastas recentes"></div>
+      </div>
+    </main>
+
+    <main id="view-sheet" class="view-sheet">
+      <div id="contact-sheet-grid" class="contact-sheet-grid" role="grid" aria-label="Mesa de contato de fotos recortadas"></div>
+      <div id="sheet-empty-filter" class="sheet-empty-filter hidden">Nenhuma foto neste filtro.</div>
+    </main>
+
+    <main id="view-editor" class="view-editor">
+      <div class="editor-stage-wrap">
+        <aside id="editor-dock" class="editor-dock" role="toolbar" aria-orientation="vertical" aria-label="Ferramentas do editor">
+          <div class="dock-section">
+            <span class="dock-label">Caixas</span>
+            <div class="dock-grid-2">
+              <button id="btn-select" type="button" class="dock-btn active" title="Selecionar e mover caixas (V)" aria-pressed="true">Selecionar</button>
+              <button id="btn-add" type="button" class="dock-btn" title="Nova caixa (A ou Shift+Arrastar)">Nova caixa</button>
+              <button id="btn-duplicate" type="button" class="dock-btn" title="Duplicar caixa selecionada (D)">Duplicar</button>
+              <button id="btn-merge" type="button" class="dock-btn" title="Unir caixas selecionadas (M)">Unir</button>
+              <button id="btn-split-v" type="button" class="dock-btn" title="Dividir verticalmente em esquerda e direita (S)">Dividir V</button>
+              <button id="btn-split-h" type="button" class="dock-btn" title="Dividir horizontalmente em topo e base (Shift+S)">Dividir H</button>
+            </div>
+          </div>
+
+          <div class="dock-section">
+            <span class="dock-label">Folha e visualização</span>
+            <div class="dock-grid-2">
+              <button id="btn-grid" type="button" class="dock-btn" title="Grade de alinhamento 3×3 (G)" aria-pressed="false">Grade 3×3</button>
+              <button id="btn-toggle-loupe" type="button" class="dock-btn" title="Conferência de recortes desta folha (P)" aria-pressed="false">Recortes</button>
+              <button id="btn-redetect" type="button" class="dock-btn" title="Re-detectar com IA (R)">Re-detectar</button>
+              <button id="btn-reset-scan" type="button" class="dock-btn" title="Restaurar caixas iniciais do scan">Restaurar</button>
+              <button id="btn-undo" type="button" class="dock-btn" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶ Desfazer</button>
+              <button id="btn-redo" type="button" class="dock-btn" title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer">↷ Refazer</button>
+            </div>
+            <div class="dock-zoom">
+              <button id="btn-zoom-out" type="button" class="dock-icon-btn" title="Reduzir zoom (-)" aria-label="Reduzir zoom">−</button>
+              <button id="zoom-level" type="button" class="dock-btn mono" title="Zoom 100% (1)">100%</button>
+              <button id="btn-zoom-in" type="button" class="dock-icon-btn" title="Ampliar zoom (+)" aria-label="Ampliar zoom">+</button>
+              <button id="btn-zoom-fit" type="button" class="dock-btn" title="Ajustar scan na tela (0)">Ajustar</button>
+            </div>
+          </div>
+
+          <div id="dock-selection-group" class="dock-section dock-selection-group">
+            <span id="sel-readout" class="sel-readout mono">Selecione uma caixa</span>
+
+            <div class="dock-tilt-grid">
+              <button type="button" class="dock-btn mono" data-cmd="tilt-ccw-05" title="Inclinar -0.5° ([)">-.5</button>
+              <button type="button" class="dock-btn mono" data-cmd="tilt-ccw-01" title="Inclinar -0.1° (Shift+[)">-.1</button>
+              <button type="button" class="dock-btn mono" data-cmd="tilt-zero" title="Zerar inclinação">0°</button>
+              <button type="button" class="dock-btn mono" data-cmd="tilt-cw-01" title="Inclinar +0.1° (Shift+])">+.1</button>
+              <button type="button" class="dock-btn mono" data-cmd="tilt-cw-05" title="Inclinar +0.5° (])">+.5</button>
+            </div>
+
+            <div class="dock-grid-4">
+              <button type="button" class="dock-btn mono" data-cmd="inset-2px" title="Encolher 4 bordas em 2 px">-2px</button>
+              <button type="button" class="dock-btn mono" data-cmd="expand-2px" title="Expandir 4 bordas em 2 px">+2px</button>
+              <button type="button" class="dock-icon-btn" data-cmd="rot-ccw" title="Girar -90° (Q)" aria-label="Girar -90 graus">↺</button>
+              <button type="button" class="dock-icon-btn" data-cmd="rot-cw" title="Girar +90° (E)" aria-label="Girar +90 graus">↻</button>
+            </div>
+
+            <button type="button" class="dock-btn dock-full" data-cmd="compare" title="Comparar Antes/Depois">Comparar Antes/Depois</button>
+
+            <button type="button" class="dock-btn dock-full dock-btn-danger" data-cmd="delete" title="Excluir caixa selecionada (Del)">Excluir caixa</button>
+          </div>
+        </aside>
+
+        <div id="canvas-container" class="canvas-container">
+          <canvas id="editor-canvas"></canvas>
+          <div id="editor-warnings" class="editor-warnings"></div>
+        </div>
+
+        <aside id="editor-loupe-strip" class="editor-loupe-strip hidden" aria-label="Conferência de recortes deste scan">
+          <div class="loupe-head">
+            <span>Recortes desta folha (<span id="editor-box-count" class="mono">0</span>)</span>
+            <button id="btn-close-loupe" type="button" class="tb-icon-btn" aria-label="Fechar conferência">✕</button>
+          </div>
+          <div id="editor-loupe-list" class="editor-loupe-list"></div>
+        </aside>
+      </div>
+    </main>
+
+    <div id="toast-banner" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <aside id="shortcuts-popover" class="shortcuts-popover" popover="auto" aria-label="Atalhos de teclado">
+    <div class="popover-head">
+      <h2>Atalhos de teclado</h2>
+    </div>
+    <div class="shortcuts-cols">
+      <section class="shortcuts-col">
+        <h3>Mesa de contato</h3>
+        <div class="shortcut-row"><span>Navegar recortes</span><kbd class="mono">← → ↑ ↓</kbd></div>
+        <div class="shortcut-row"><span>Aprovar scan do recorte</span><kbd class="mono">Enter</kbd></div>
+        <div class="shortcut-row"><span>Abrir no editor focado</span><kbd class="mono">Duplo clique</kbd></div>
+        <div class="shortcut-row"><span>Girar +90° / −90°</span><kbd class="mono">E / Q</kbd></div>
+        <div class="shortcut-row"><span>Comparar Antes/Depois</span><kbd class="mono">C</kbd></div>
+        <div class="shortcut-row"><span>Descartar recorte</span><kbd class="mono">Del</kbd></div>
+      </section>
+      <section class="shortcuts-col">
+        <h3>Editor focado</h3>
+        <div class="shortcut-row"><span>Selecionar / Pan</span><kbd class="mono">V / H · Espaço</kbd></div>
+        <div class="shortcut-row"><span>Nova / Duplicar</span><kbd class="mono">A / D</kbd></div>
+        <div class="shortcut-row"><span>Unir / Dividir V · H</span><kbd class="mono">M / S · Shift+S</kbd></div>
+        <div class="shortcut-row"><span>Grade 3×3 / Recortes</span><kbd class="mono">G / P</kbd></div>
+        <div class="shortcut-row"><span>Inclinar ±0.5° / ±0.1°</span><kbd class="mono">[ ] / Shift+[ ]</kbd></div>
+        <div class="shortcut-row"><span>Desfazer / Refazer</span><kbd class="mono">Ctrl+Z / Shift+Z</kbd></div>
+        <div class="shortcut-row"><span>Zoom 100% / Ajustar</span><kbd class="mono">1 / 0</kbd></div>
+        <div class="shortcut-row"><span>Scan ant. / próx.</span><kbd class="mono">← / →</kbd></div>
+      </section>
+    </div>
+  </aside>
+
+  <dialog id="folder-dialog" class="modal-dialog" closedby="any" aria-labelledby="folder-dialog-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="folder-dialog-title">Abrir pasta de scans</h2>
+        <button id="btn-close-folder-dialog" type="button" class="tb-icon-btn" title="Fechar" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="modal-field" for="input-source-dir">
+          <span>Caminho da pasta de origem</span>
+          <div class="modal-row">
+            <input id="input-source-dir" type="text" class="modal-input" placeholder="/caminho/para/scans" />
+            <button id="btn-pick-dir" type="button" class="btn-flat">Escolher…</button>
+          </div>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-open-dir" type="button" class="btn-primary">Abrir pasta</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="zoom-dialog" class="modal-dialog zoom-dialog" closedby="any" aria-labelledby="zoom-title">
+    <div class="modal-card zoom-card">
+      <div class="modal-header zoom-header">
+        <div class="zoom-title-group">
+          <h2 id="zoom-title">Comparar recorte #1</h2>
+          <span id="zoom-meta" class="zoom-meta mono"></span>
+        </div>
+        <div class="zoom-toolbar">
+          <button id="btn-zoom-auto-levels" type="button" class="toggle-chip active" aria-pressed="true" title="Aplicar auto-contraste (0.2%–99.8%)">Auto-contraste</button>
+          <button id="btn-zoom-restore-color" type="button" class="toggle-chip active" aria-pressed="true" title="Restaurar cor desbotada (0.3%–99.7%)">Restaurar cor</button>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <button id="btn-zoom-rot-ccw" type="button" class="btn-flat-sm" title="Girar -90°">↺ -90°</button>
+          <button id="btn-zoom-rot-cw" type="button" class="btn-flat-sm" title="Girar +90°">↻ +90°</button>
+          <button id="btn-zoom-split-reset" type="button" class="btn-flat-sm" title="Centralizar comparação 50/50">50/50</button>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <button id="btn-cmp-zoom-out" type="button" class="btn-flat-sm" title="Reduzir zoom (−)" aria-label="Reduzir zoom">−</button>
+          <button id="btn-cmp-zoom-reset" type="button" class="btn-flat-sm mono" title="Ajustar 100% (0)">100%</button>
+          <button id="btn-cmp-zoom-in" type="button" class="btn-flat-sm" title="Ampliar zoom (+)" aria-label="Ampliar zoom">+</button>
+          <button id="btn-close-zoom-dialog" type="button" class="btn-flat-sm" title="Fechar (Esc)" autofocus>✕ Fechar</button>
+        </div>
+      </div>
+
+      <div id="zoom-compare-stage" class="zoom-compare-stage">
+        <canvas id="zoom-compare-canvas"></canvas>
+        <span class="compare-label compare-label-left">Original</span>
+        <span class="compare-label compare-label-right">Melhorada</span>
+      </div>
+
+      <div class="zoom-footer">
+        <label class="compare-slider-label" for="compare-slider">
+          <span>Comparação Antes / Depois</span>
+          <span id="compare-slider-val" class="mono">50%</span>
+        </label>
+        <input id="compare-slider" class="swiss-range" type="range" min="0" max="100" step="1" value="50" aria-valuetext="50%" />
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="export-dialog" class="modal-dialog export-dialog" closedby="any" aria-labelledby="export-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="export-title">Exportar lote</h2>
+        <button id="btn-cancel-export" type="button" class="tb-icon-btn" title="Fechar" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <label class="modal-field" for="input-export-dir">
+          <span>Pasta de destino</span>
+          <div class="modal-row">
+            <input id="input-export-dir" type="text" class="modal-input" placeholder="/caminho/para/saida" />
+            <button id="btn-pick-export-dir" type="button" class="btn-flat">Escolher…</button>
+          </div>
+        </label>
+
+        <div class="modal-grid-2">
+          <fieldset class="radio-fieldset">
+            <legend>Escopo</legend>
+            <label class="radio-row"><input type="radio" name="export-scope" value="approved" checked /><span>Somente aprovadas</span></label>
+            <label class="radio-row"><input type="radio" name="export-scope" value="all" /><span>Todas detectadas</span></label>
+            <label class="radio-row"><input type="radio" name="export-scope" value="selected" /><span>Scan atual</span></label>
+          </fieldset>
+
+          <fieldset class="radio-fieldset">
+            <legend>Formato</legend>
+            <label class="radio-row"><input type="radio" name="export-fmt" value="jpeg" /><span>JPG (compacto)</span></label>
+            <label class="radio-row"><input type="radio" name="export-fmt" value="png" checked /><span>PNG (sem perdas)</span></label>
+            <label class="radio-row"><input type="radio" name="export-fmt" value="tiff" /><span>TIFF (arquivístico)</span></label>
+          </fieldset>
+        </div>
+
+        <div class="modal-grid-2">
+          <label class="modal-field" for="export-prefix">
+            <span>Prefixo de arquivo (opcional)</span>
+            <input id="export-prefix" type="text" class="modal-input" placeholder="1994-Natal" />
+            <span id="export-prefix-preview" class="field-hint mono">Exemplo: scan_01_01.png</span>
+          </label>
+
+          <label class="modal-field" for="export-exif-date">
+            <span>Data EXIF original (opcional)</span>
+            <input id="export-exif-date" type="date" class="modal-input mono" />
+            <span class="field-hint">Gravada em DateTimeOriginal (JPG/PNG)</span>
+          </label>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-field-head">
+            <label for="export-border-inset">Recorte interno de borda</label>
+            <span id="export-border-inset-val" class="mono">0 px</span>
+          </div>
+          <input id="export-border-inset" class="swiss-range" type="range" min="0" max="12" step="1" value="0" aria-valuetext="0 px" />
+        </div>
+
+        <div class="modal-field">
+          <span>Tratamento pós-corte</span>
+          <div class="brand-checks-list">
+            <label class="brand-check-label" for="export-sharpen">
+              <input id="export-sharpen" type="checkbox" class="brand-check" checked />
+              <span>Nitidez leve</span>
+            </label>
+            <label class="brand-check-label" for="export-auto-levels">
+              <input id="export-auto-levels" type="checkbox" class="brand-check" />
+              <span>Auto-contraste</span>
+            </label>
+            <label class="brand-check-label" for="export-restore-color">
+              <input id="export-restore-color" type="checkbox" class="brand-check" />
+              <span>Restaurar cor desbotada</span>
+            </label>
+          </div>
+        </div>
+
+        <p id="export-summary-text" class="modal-summary"></p>
+
+        <div id="export-result-box" class="export-result-box hidden">
+          <div class="export-progress-track">
+            <div id="export-progress-fill" class="export-progress-fill"></div>
+          </div>
+          <div class="export-result-row">
+            <span id="export-progress-status" class="export-progress-status mono">Preparando…</span>
+            <button id="btn-open-output-dir" type="button" class="btn-flat-sm hidden">Abrir pasta de saída ↗</button>
+          </div>
+          <ul id="export-errors-list" class="export-errors-list hidden"></ul>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-confirm-export" type="button" class="btn-primary">Exportar lote</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

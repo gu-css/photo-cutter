@@ -1,0 +1,36 @@
+[package]
+name = "photo-cutter"
+version = "0.2.0"
+edition = "2021"
+description = "Offline native flatbed scan splitter with SAM 2.1, Orientation v2, and archival contact-sheet UI"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/gu-css/photo-cutter"
+readme = "README.md"
+keywords = ["scanner", "photo", "crop", "onnx", "sam2"]
+categories = ["multimedia::images", "gui"]
+
+[[bin]]
+name = "photo-cutter"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.7"
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros", "net", "sync", "time"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff", "bmp", "webp"] }
+rayon = "1.10"
+sha2 = "0.10"
+hex = "0.4"
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic", "api-31"] }
+ureq = "2.10"
+
+[target.'cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))'.dependencies]
+tao = "0.30"
+wry = "0.47"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

@@ -1,0 +1,25 @@
+# Private scan batches and generated outputs
+*_output/
+
+# Rust & packaging build artifacts
+target/
+build/
+dist/
+
+# Local models & runtime session state
+models/
+.photo_cutter/
+
+# Editor, OS & leftover tooling artifacts
+.DS_Store
+Thumbs.db
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Impeccable runtime scratch artifacts
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+.impeccable/decision-payload.json
+.impeccable/config.local.json

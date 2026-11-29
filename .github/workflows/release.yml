@@ -1,0 +1,170 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Must satisfy ort 2.0.0-rc.15 (api-31 -> ONNX Runtime >= 1.31.x)
+  ORT_VERSION: "1.31.1"
+
+jobs:
+  build-linux:
+    name: Build Linux (AppImage)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Linux desktop & packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libayatana-appindicator3-dev \
+            python3-pil \
+            unzip
+      - name: Download ONNX Runtime (Linux x64)
+        run: |
+          mkdir -p target/ort-lib
+          GH_URL="https://github.com/microsoft/onnxruntime/releases/download/v${ORT_VERSION}/onnxruntime-linux-x64-${ORT_VERSION}.tgz"
+          NUGET_URL="https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/${ORT_VERSION}/microsoft.ml.onnxruntime.${ORT_VERSION}.nupkg"
+          if curl -fsSL -o /tmp/ort.tgz "$GH_URL"; then
+            tar -xzf /tmp/ort.tgz -C /tmp
+            cp -L /tmp/onnxruntime-linux-x64-${ORT_VERSION}/lib/libonnxruntime*.so* target/ort-lib/
+            rm -rf /tmp/ort.tgz /tmp/onnxruntime-linux-x64-${ORT_VERSION}
+          else
+            # Fallback to official Microsoft NuGet package if GitHub releases are unavailable
+            curl -fsSL -o /tmp/ort.nupkg "$NUGET_URL"
+            unzip -oj /tmp/ort.nupkg "runtimes/linux-x64/native/libonnxruntime*.so" -d target/ort-lib
+            rm -f /tmp/ort.nupkg
+          fi
+          ls -la target/ort-lib
+      - name: Run tests
+        run: cargo test
+      - name: Build AppImage
+        env:
+          ORT_LIB_DIR: ${{ github.workspace }}/target/ort-lib
+          REQUIRE_ORT: "1"
+        run: ./scripts/build_appimage.sh
+      - name: Upload Linux AppImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: photo-cutter-linux
+          path: dist/Photo_Cutter-x86_64.AppImage
+          if-no-files-found: error
+
+  build-windows:
+    name: Build Windows (x86_64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build release binary
+        run: cargo build --release
+      - name: Download ONNX Runtime & stage Windows bundle
+        shell: pwsh
+        run: |
+          $stage = "target/win-stage"
+          Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $stage
+          New-Item -ItemType Directory -Force -Path $stage, dist | Out-Null
+          Copy-Item target/release/photo-cutter.exe "$stage/photo-cutter.exe"
+
+          $ver = $env:ORT_VERSION
+          $ghUrl = "https://github.com/microsoft/onnxruntime/releases/download/v$ver/onnxruntime-win-x64-$ver.zip"
+          $nugetUrl = "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/$ver/microsoft.ml.onnxruntime.$ver.nupkg"
+          $archive = "$env:TEMP/ort-win.zip"
+
+          & curl.exe -fsSL -o $archive $ghUrl
+          if ($LASTEXITCODE -eq 0) {
+            Expand-Archive -Path $archive -DestinationPath "$env:TEMP/ort-win" -Force
+            Copy-Item "$env:TEMP/ort-win/onnxruntime-win-x64-$ver/lib/onnxruntime*.dll" $stage
+            Remove-Item -Recurse -Force "$env:TEMP/ort-win"
+          } else {
+            # Fallback to official Microsoft NuGet package if GitHub releases are unavailable
+            & curl.exe -fsSL -o $archive $nugetUrl
+            if ($LASTEXITCODE -ne 0) { throw "Failed to download ONNX Runtime $ver" }
+            Expand-Archive -Path $archive -DestinationPath "$env:TEMP/ort-win" -Force
+            Copy-Item "$env:TEMP/ort-win/runtimes/win-x64/native/onnxruntime*.dll" $stage
+            Remove-Item -Recurse -Force "$env:TEMP/ort-win"
+          }
+          Remove-Item -Force -ErrorAction SilentlyContinue $archive
+
+          if (-not (Test-Path "$stage/onnxruntime.dll")) {
+            throw "onnxruntime.dll missing from Windows staging directory"
+          }
+          Compress-Archive -Path "$stage/*" -DestinationPath "dist/photo-cutter-windows-x86_64.zip" -Force
+      - name: Upload Windows bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: photo-cutter-windows
+          path: dist/photo-cutter-windows-x86_64.zip
+          if-no-files-found: error
+
+  build-macos:
+    name: Build macOS (arm64)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build release binary
+        run: cargo build --release
+      - name: Download ONNX Runtime & stage macOS bundle
+        run: |
+          STAGE="target/macos-stage"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE" dist
+          cp target/release/photo-cutter "$STAGE/photo-cutter"
+          chmod +x "$STAGE/photo-cutter"
+
+          GH_URL="https://github.com/microsoft/onnxruntime/releases/download/v${ORT_VERSION}/onnxruntime-osx-arm64-${ORT_VERSION}.tgz"
+          NUGET_URL="https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/${ORT_VERSION}/microsoft.ml.onnxruntime.${ORT_VERSION}.nupkg"
+          if curl -fsSL -o /tmp/ort.tgz "$GH_URL"; then
+            tar -xzf /tmp/ort.tgz -C /tmp
+            cp -L /tmp/onnxruntime-osx-arm64-${ORT_VERSION}/lib/libonnxruntime.dylib "$STAGE/libonnxruntime.dylib"
+            rm -rf /tmp/ort.tgz /tmp/onnxruntime-osx-arm64-${ORT_VERSION}
+          else
+            # Fallback to official Microsoft NuGet package if GitHub releases are unavailable
+            curl -fsSL -o /tmp/ort.nupkg "$NUGET_URL"
+            unzip -oj /tmp/ort.nupkg "runtimes/osx-arm64/native/libonnxruntime.dylib" -d "$STAGE"
+            rm -f /tmp/ort.nupkg
+          fi
+
+          if [[ ! -f "$STAGE/libonnxruntime.dylib" ]]; then
+            echo "ERROR: libonnxruntime.dylib missing from macOS staging directory" >&2
+            exit 1
+          fi
+          tar -C "$STAGE" -czf dist/photo-cutter-macos-arm64.tar.gz photo-cutter libonnxruntime.dylib
+      - name: Upload macOS bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: photo-cutter-macos
+          path: dist/photo-cutter-macos-arm64.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: [build-linux, build-windows, build-macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: artifacts/*
